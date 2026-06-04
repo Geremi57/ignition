@@ -52,6 +52,8 @@ function RegisterPage() {
 
       const data = await res.json();
       console.log("Register success:", data);
+
+      window.location.href = "/login"
       // TODO: auto-login or redirect to login
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong");

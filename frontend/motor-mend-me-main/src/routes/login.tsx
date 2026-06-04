@@ -26,7 +26,7 @@ function LoginPage() {
     setIsLoading(true);
 
     try {
-      const res = await fetch("http://localhost:8080/api/login", {
+      const res = await fetch("http://localhost:8080/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
@@ -40,6 +40,10 @@ function LoginPage() {
       // Handle success — token will be in response, connect to your auth flow
       const data = await res.json();
       console.log("Login success:", data);
+
+      localStorage.setItem("token", data.token);
+
+      window.location.href = "/";
       // TODO: store token, redirect to dashboard
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong");
