@@ -22,6 +22,7 @@ func main(){
 	
 	mux.HandleFunc("/register", auth.Register)
 	mux.HandleFunc("/", showHomePage)
+	mux.HandleFunc("/login", auth.Login)
 	mux.HandleFunc("/registered", auth.ShowRegisterPage)
 
 
