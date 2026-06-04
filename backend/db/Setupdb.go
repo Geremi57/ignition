@@ -2,11 +2,15 @@ package db
 
 import (
 	"database/sql"
+	_ "github.com/mattn/go-sqlite3"
 	"fmt"
 )
 
-func Setup(database *sql.DB) {
+var DB *sql.DB
 
+func Setup() {
+	var err error
+	DB, err = sql.Open("sqlite3", "./ignition.db")
 	schema := `
 	CREATE TABLE IF NOT EXISTS users(
 		id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -16,7 +20,7 @@ func Setup(database *sql.DB) {
 		created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 		)
 		`
-	_, err := database.Exec(schema)
+	_, err = DB.Exec(schema)
 	if err != nil {
 		fmt.Println("failed to create table")
 		return
