@@ -1,10 +1,11 @@
 package main
 
 import (
-	"net/http"
 	"ignition/auth"
-	"log"
+	"ignition/db"
 	"ignition/middleware"
+	"log"
+	"net/http"
 )
 
 func showHomePage(w http.ResponseWriter, r *http.Request){
@@ -15,6 +16,8 @@ func showHomePage(w http.ResponseWriter, r *http.Request){
 
 
 func main(){
+
+	db.Setup()
 	mux := http.NewServeMux()
 	
 	mux.HandleFunc("/register", auth.Register)
