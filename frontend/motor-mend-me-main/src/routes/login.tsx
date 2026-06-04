@@ -34,7 +34,7 @@ function LoginPage() {
 
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        throw new Error(data.message || "Login failed");
+        throw new Error(data.error || "Login failed");
       }
 
       // Handle success — token will be in response, connect to your auth flow
